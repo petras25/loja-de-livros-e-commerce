@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Livro - Detalhes</title>
+  <link rel="stylesheet" href="detalhes.css">
+  <link rel="stylesheet" href="../StyleCarri.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar livros...">
+      <button>🔍</button>
+    </div>
+  </header>
+
+  <main class="produto-container">
+    <div class="produto-imagem">
+      <img id="livro-imagem" class="product-image" src="" alt="Imagem do livro">
+    </div>
+
+    <div class="produto-detalhes">
+      <h1 id="livro-titulo" class="product-title"></h1>
+      <span class="destaque">DESTAQUE</span>
+      <p class="avaliacoes">★★★★★ <a href="#">0 OPINIÕES</a></p>
+      <p class="preco-antigo" id="livro-preco-antigo"></p>
+      <p class="book-price" id="livro-preco-novo"></p>
+      <p class="parcelamento" id="livro-descricao"></p>
+
+      <div class="quantidade">
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" class="quantity-input" min="1" value="1">
+        <button class="buy-button">COMPRAR</button>
+      </div>
+
+      <div class="frete">
+        <label for="cep">Calcular frete:</label>
+        <input type="text" id="cep" placeholder="00000-000">
+        <button class="ok-btn">OK</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="descricao" id="descricao-geral">
+    <h2>DESCRIÇÃO GERAL</h2>
+    <p></p>
+  </section>
+  <div class="cart-backdrop"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 id="meucdc">MEU CARRINHO DE COMPRAS</h2>
+      <button class="close-cart">X</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="subtotal">
+        <span>SUBTOTAL:</span>
+        <strong id="subtotal">R$ 0,00</strong>
+      </div>
+      <a id="whatsappButton" href="#" target="_blank" class="whatsapp-button">
+        FINALIZAR COMPRA
+      </a>
+      <button class="continue-shopping">CONTINUAR COMPRANDO</button>
+    </div>
+  </aside>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const livro = JSON.parse(localStorage.getItem('livroSelecionado'));
+
+    if (!livro) {
+      alert("Nenhum livro selecionado.");
+      window.location.href = "../index.html"; // opcional: volta à página inicial
+      return;
+    }
+
+    // Corrige o caminho da imagem
+    let imgPath = livro.img.trim();
+
+    // Se o caminho não começar com "../" ou "http", adiciona "../" para funcionar dentro da pasta 'detalhesDoProduto'
+    if (!imgPath.startsWith('../') && !imgPath.startsWith('http')) {
+      imgPath = '../' + imgPath;
+    }
+
+    // Substitui espaços por %20 (compatibilidade com URLs)
+    imgPath = imgPath.replace(/ /g, "%20");
+
+    // Atualiza os elementos da página
+    document.getElementById('livro-imagem').src = imgPath;
+    document.getElementById('livro-titulo').textContent = livro.titulo || "Título não disponível";
+    document.getElementById('livro-preco-antigo').textContent = livro.precoAntigo || "";
+    document.getElementById('livro-preco-novo').textContent = livro.precoNovo || "";
+    document.getElementById('livro-descricao').textContent = livro.descricao || "";
+    
+    // Descrição geral automática
+    document.querySelector('#descricao-geral p').textContent =
+      `Confira todos os detalhes sobre "${livro.titulo}". Este livro está disponível em nossa loja com as melhores condições!`;
+  });
+</script>
+
+
+  <script src="../carrinho.js"></script>
+</body>
+</html>

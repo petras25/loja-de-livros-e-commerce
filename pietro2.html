@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Livros</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="StyleCarri.css">
+</head>
+
+<body>
+    <header>
+        <h1>BOOK STORE</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Categorias</a>
+            <a href="#" id="cartIcon">Carrinho 🛒</a>
+            <a href="#">Contato</a>
+        </nav>
+
+    </header>
+
+    <div class="search">
+        <input type="text" placeholder="Busque seu livro favorito...">
+    </div>
+
+    <main id="conteudo"></main>
+
+    <footer>
+        <p>&copy; 2025 Book Store</p>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+        </div>
+    </footer>
+
+    <script>
+        const livros = {
+            "loja": "BOOK STORE",
+            "categorias": [
+                {
+                    "nome": "AVENTURA",
+                    "livros": [
+                        {
+                            "titulo": "O Diario Perdido De Gravity Falls",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://m.media-amazon.com/images/I/51uN2ogHfrL.jpg",
+                            "preco_antigo": "R$ 50,00",
+                            "preco": "R$ 30,00",
+                            "pix": "R$ 30,00 à vista com Pix ou 12x de R$ 2,00",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Conjurador - O Aprendiz",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://img.br.my-best.com/product_images/0ef1c56c052082abf871dbcd7bf00187.jpeg?ixlib=rails-4.3.1&q=70&lossless=0&w=800&h=800&fit=clip&s=62bd8e8945bbdf822ab5b478c3e81b37",
+                            "preco_antigo": "R$ 80,00",
+                            "preco": "R$ 60,00",
+                            "pix": "R$ 60,00 à vista com Pix ou 12x de R$ 2,00",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Hora De Aventura",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://a-static.mlcdn.com.br/800x560/livro-hora-de-aventura-passatempos-de-jake-e-finn/maravilhacomerciodelivros/2507/d0aac85a9369e1265b53463326e4fc44.jpg",
+                            "preco_antigo": "R$ 39,90",
+                            "preco": "R$ 16,90",
+                            "pix": "R$ 16,90 à vista com Pix ou 2x de R$ 8,45",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Aventura Na Floresta",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://lh4.googleusercontent.com/proxy/JynT1AXGvGYNI12rh9-YroMiuWTM0EtXxy9PSkEjItIQeK48c1En-Z7DU_vgHQEaeD6pBWC4n6yLXc0",
+                            "preco_antigo": "R$ 215,00",
+                            "preco": "R$ 245,70",
+                            "pix": "R$ 240,00 à vista com Pix ou 6x de R$ 40,95",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Prisioneiros Da Biblioteca",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://img.br.my-best.com/product_images/f764f9d06f1ba16a7811abd703c65866.jpeg?ixlib=rails-4.3.1&q=70&lossless=0&w=800&h=800&fit=clip&s=99d0ebc6efd9bfc22d28a8a17fca6ca7",
+                            "preco_antigo": "R$ 70,00",
+                            "preco": "R$ 52,25",
+                            "pix": "R$ 50,00 à vista com Pix ou 12x de R$ 5,14",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "O Trono De Diamante",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://recreio.com.br/wp-content/uploads/legacy/2020/04/09/livros-de-aventura-que-todo-fa-do-genero-deveria-conhecer-1221623.jpg",
+                            "preco_antigo": "R$ 90,00",
+                            "preco": "R$ 79,90",
+                            "pix": "R$ 79,00 à vista com Pix ou 10x de R$ 7,99",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Princesa Das Cinzas",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://m.media-amazon.com/images/I/51gsn73sRdL.jpg",
+                            "preco_antigo": "R$ 50,00",
+                            "preco": "R$ 37,00",
+                            "pix": "R$ 30,00 à vista com Pix ou 12x de R$ 3,64",
+                            "avaliacao": "★★★★★"
+                        }
+                    ]
+                },
+                {
+                    "nome": "ROMANCE",
+                    "livros": [
+                        {
+                            "titulo": "Como Eu Era Antes De Você",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://cdn.pensador.com/img/imagens/15/co/15_como_eu_era_antes_de_voce_c.jpg?auto_optimize=low&width=655",
+                            "preco_antigo": "R$ 70,00",
+                            "preco": "R$ 44,90",
+                            "pix": "R$ 40,00 à vista com Pix ou 5x de R$ 8,98",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "É Assim Que Acaba",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://cdn.culturagenial.com/imagens/e-assim-que-acaba.jpg?class=article",
+                            "preco_antigo": "R$ 40,00",
+                            "preco": "R$ 22,00",
+                            "pix": "R$ 20,00 à vista com Pix",
+                            "avaliacao": "★★★★☆"
+                        },
+                        {
+                            "titulo": "A Seleção",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://m.media-amazon.com/images/I/51pfDyiHLfL.jpg",
+                            "preco_antigo": "R$ 50,00",
+                            "preco": "R$ 43,20",
+                            "pix": "R$ 40,00 à vista com Pix ou 5x de R$ 8,64",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "O Lado Feio Do Amor",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://m.media-amazon.com/images/I/51hhco5mRyL.jpg",
+                            "preco_antigo": "R$ 40,00",
+                            "preco": "R$ 34,90",
+                            "pix": "R$ 30,00 à vista com Pix ou 5x de R$ 6,98",
+                            "avaliacao": "★★★★☆"
+                        },
+                        {
+                            "titulo": "Um Verão Na Italia",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://i0.wp.com/blog.skeelo.com/wp-content/uploads/2023/06/um-verao-na-italia.png?resize=324%2C496&ssl=1",
+                            "preco_antigo": "R$ 20,00",
+                            "preco": "R$ 10,58",
+                            "pix": "R$ 10,00 à vista com Pix ou 12x de R$ 17,67",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Para Todos Os Garotos Que Ja Amei",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://www.mensagensincriveis.com/wp-content/uploads/2019/11/para-todos-os-garotos.jpg",
+                            "preco_antigo": "R$ 50,00",
+                            "preco": "R$ 40,00",
+                            "pix": "R$ 40,00 à vista com Pix ou 5x de R$ 8,00",
+                            "avaliacao": "★★★★☆"
+                        },
+                        {
+                            "titulo": "A Vila Dos Tecidos",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://m.media-amazon.com/images/I/51pGgLppnlL.jpg",
+                            "preco_antigo": "R$ 50,00",
+                            "preco": "R$ 48,90",
+                            "pix": "R$ 48,00 à vista com Pix ou 5x de R$ 9,78",
+                            "avaliacao": "★★★★☆"
+                        }
+                    ]
+                },
+                {
+                    "nome": "INFANTIL",
+                    "livros": [
+                        {
+                            "titulo": "Aqui Bem Perto",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://s2.glbimg.com/xUqbMrUP4nTvIS-JlsYZ4sTsTGM=/e.glbimg.com/og/ed/f/original/2019/05/28/cf307-30-melhores-livros-do-ano-2019-aqui-bem-perto.jpg",
+                            "preco_antigo": "R$ 80,00",
+                            "preco": "R$ 54,00",
+                            "pix": "R$ 50,00 à vista com Pix ou 12x de R$ 4,50",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "O Pequeno Principe",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://cdn.maioresemelhores.com/imagens/mm-livros-infantis-1-cke.jpg",
+                            "preco_antigo": "R$ 50,00",
+                            "preco": "R$ 35,00",
+                            "pix": "R$ 30,00 à vista com Pix ou 5x de R$ 7,00",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "O Menino Maluquinho",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://www.zinecultural.com/Repositorio/Upload/Imagens/2022/agosto/09/911o1h5gIzL.jpg",
+                            "preco_antigo": "R$ 56,00",
+                            "preco": "R$ 39,99",
+                            "pix": "R$ 35,00 à vista com Pix ou 10x de R$ 3,90",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "365 Histórias Narradas - Uma História Por Perto",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://papelariacriativa.com.br/wp-content/uploads/livro-infantil-365-histrias-narradas-uma-histria-por-noite-ciranda-cultural-1.jpg",
+                            "preco_antigo": "R$ 45,00",
+                            "preco": "R$ 21,87",
+                            "pix": "R$ 20,39 à vista com Pix ou 5x de R$ 4,37",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Design Do Livro Infantil Ilustrado",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://livrosdedesign.com.br/wp-content/uploads/2022/11/Capa_Design-do-Livro-Infantil-Ilustrado.jpg",
+                            "preco_antigo": "R$ 30,00",
+                            "preco": "R$ 10,00",
+                            "pix": "R$ 10,00 à vista com Pix",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "180 Livros Para Divertir",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://papelariacriativa.com.br/wp-content/uploads/livro-infantil-180-histrias-para-divertir-ciranda-cultural-1-600x877.jpg",
+                            "preco_antigo": "R$ 12,90",
+                            "preco": "R$ 6,00",
+                            "pix": "R$ 5,00 à vista com Pix",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Princesas - Queridos Amigos",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://2.bp.blogspot.com/_nT-skLbEOmE/TSgaAuFlFgI/AAAAAAAAH-c/JFuD02DAI44/s1600/pqa+1.jpeg",
+                            "preco_antigo": "R$ 40,00",
+                            "preco": "R$ 19,99",
+                            "pix": "R$ 15,90 à vista com Pix ou 5x de R$ 3,99",
+                            "avaliacao": "★★★★★"
+                        }
+                    ]
+                },
+                {
+                    "nome": "TERROR",
+                    "livros": [
+                        {
+                            "titulo": "It - A Coisa",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "http://4.bp.blogspot.com/-bU1xyG2Id6M/VjevuQnMdII/AAAAAAAAFlA/JCuLfhzVNj8/s1600/91NoOx8XnvL.jpg",
+                            "preco_antigo": "R$ 200,00",
+                            "preco": "R$ 106,24",
+                            "pix": "R$ 100,00 à vista com Pix ou 12x de R$ 8,85",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Psicose",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "http://2.bp.blogspot.com/-v7CkVjuhPEw/U4ZBelYnnNI/AAAAAAAAC_M/FJ3PNn_33XQ/s1600/Psicose_capa.jpg",
+                            "preco_antigo": "R$ 80,00",
+                            "preco": "R$ 50,00",
+                            "pix": "R$ 50,00 à vista com Pix ou 5x de R$ 5,00",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Os Mortos Vivos",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://blog.daazcavernas.com/content/images/2019/05/livros-terror-os-mortos-vivos.jpg",
+                            "preco_antigo": "R$ 100,00",
+                            "preco": "R$ 80,00",
+                            "pix": "R$ 80,00 à vista com Pix ou 10x de R$ 8,00",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Ed E Lorraine Warren - Demonologistas",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://image.isu.pub/181112212041-62dad7a2278b75715a069fcbce1e9be6/jpg/page_1.jpg",
+                            "preco_antigo": "R$ 215,00",
+                            "preco": "R$ 190,00",
+                            "pix": "R$ 169 à vista com Pix ou 12x de R$ 14,83",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Estou Atras De Voce",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://images-na.ssl-images-amazon.com/images/I/91tsyR6XqFL.jpg",
+                            "preco_antigo": "R$ 199,00",
+                            "preco": "R$ 195,00",
+                            "pix": "R$ 189,00 à vista com Pix ou 12x de R$ 15,75",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "Amigo Imaginário",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://m.media-amazon.com/images/I/515AYGEWE-L.jpg",
+                            "preco_antigo": "R$ 215,00",
+                            "preco": "R$ 190,00",
+                            "pix": "R$ 169,00 à vista com Pix ou 12x de R$ 14,83",
+                            "avaliacao": "★★★★★"
+                        },
+                        {
+                            "titulo": "O Vilarejo",
+                            "desconto": "13% OFF",
+                            "destaque": true,
+                            "imagem": "https://1.bp.blogspot.com/-FPOOt1hpkvM/Vbu3qC2niaI/AAAAAAAAE_M/7qteMSj-6_8/s1600/10680024_10152912407326050_8855481690124399898_o.jpg",
+                            "preco_antigo": "R$ 215,00",
+                            "preco": "R$ 187,00",
+                            "pix": "R$ 179,90 à vista com Pix ou 12x de R$ 14,99",
+                            "avaliacao": "★★★★★"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        const conteudo = document.getElementById("conteudo");
+        let html = "";
+
+        livros.categorias.forEach(cat => {
+            html += `
+            <section>
+            <h2 id="generos">${cat.nome}</h2>
+            <div class="carousel">
+                <button class="arrow left">&#10094;</button>
+                <div class="carousel-viewport">
+                <div class="books">
+        `;
+
+            cat.livros.forEach(f => {
+                html += `
+            <div class="book">
+                <span class="badge discount">${f.desconto}</span>
+                ${f.destaque ? `<span class="badge destaque">Destaque</span>` : ''}
+                <img src="${f.imagem}" alt="${f.titulo}">
+                <div class="book-title">${f.titulo}</div>
+                <div class="rating">${f.avaliacao}</div>
+                <div class="book-old-price">${f.preco_antigo}</div>
+                <div class="book-price">${f.preco}</div>
+                <div class="book-pix">${f.pix}</div>
+                <div class="book-actions">
+                <input type="number" class="quantity-input" value="1" min="1">
+                <button class="buy-button">Comprar</button>
+                </div>
+            </div>
+            `;
+            });
+
+            html += `
+                </div>
+                </div>
+                <button class="arrow right">&#10095;</button>
+            </div>
+            </section>
+        `;
+        });
+
+
+
+        conteudo.innerHTML = html;
+
+        function scrollLeft(btn) {
+            const books = btn.nextElementSibling.querySelector(".books");
+            books.scrollBy({ left: -320, behavior: "smooth" });
+        }
+
+        function scrollRight(btn) {
+            const books = btn.previousElementSibling.querySelector(".books");
+            books.scrollBy({ left: 320, behavior: "smooth" });
+        }
+        conteudo.addEventListener('click', (e) => {
+            const imagem = e.target.closest('.book img');
+            if (!imagem) return; // se não clicou em imagem de um book, ignora
+
+            const card = imagem.closest('.book');
+            const img = imagem.getAttribute('src') || '';
+            const titulo = card.querySelector('.book-title')?.textContent || '';
+            const precoAntigo = card.querySelector('.book-old-price')?.textContent || '';
+            const precoNovo = card.querySelector('.book-price')?.textContent || '';
+            const descricao = card.querySelector('.book-pix')?.textContent || '';
+
+            const livro = { img, titulo, precoAntigo, precoNovo, descricao };
+            localStorage.setItem('livroSelecionado', JSON.stringify(livro));
+            window.location.href = 'detalhesDoProduto/detalhes.html';
+        });
+
+    </script>
+
+
+
+    <div class="cart-backdrop"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 id="meucdc">MEU CARRINHO DE COMPRAS</h2>
+            <button class="close-cart">X</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="subtotal">
+                <span>SUBTOTAL:</span>
+                <strong id="subtotal">R$ 0,00</strong>
+            </div>
+            <a id="whatsappButton" href="#" target="_blank" class="whatsapp-button">
+                FINALIZAR COMPRA
+            </a>
+            <button class="continue-shopping">CONTINUAR COMPRANDO</button>
+        </div>
+    </aside>
+
+</body>
+<script src="carousel.js"></script>
+<script src="produto.js"></script>
+<script src="carrinho.js"></script>
+
+</html>
